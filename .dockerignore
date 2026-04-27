@@ -1,0 +1,10 @@
+.git
+.gitignore
+.idea
+.gocache
+frontend/app/node_modules
+frontend/app/dist
+frontend/*/screen.png
+frontend/*/code.html
+frontend/*/DESIGN.md
+api.exe

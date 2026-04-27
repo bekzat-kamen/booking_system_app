@@ -46,7 +46,7 @@ func Load() *Config {
 		JWTSecret:        getEnv("JWT_SECRET", "change-me-in-production"),
 		JWTExpire:        getEnv("JWT_EXPIRE", "15m"),
 		JWTRefreshSecret: getEnv("JWT_REFRESH_SECRET", "change-me-refresh-secret"),
-		JWTRefreshExpire: getEnv("JWT_REFRESH_EXP", "168h"),
+		JWTRefreshExpire: getEnv("JWT_REFRESH_EXPIRE", getEnv("JWT_REFRESH_EXP", "168h")),
 	}
 }
 

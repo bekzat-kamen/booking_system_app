@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EventFlow - Ticketing Tiers</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-tint": "#4059aa",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#5c2400",
+                        "secondary": "#9d4300",
+                        "tertiary": "#003211",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#fd761a",
+                        "secondary-fixed-dim": "#ffb690",
+                        "inverse-on-surface": "#edf1f5",
+                        "on-secondary-fixed-variant": "#783200",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f6fafe",
+                        "surface-container-highest": "#dfe3e7",
+                        "tertiary-container": "#004b1e",
+                        "surface": "#f6fafe",
+                        "on-tertiary-container": "#22c55e",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#b6c4ff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#4ae176",
+                        "on-surface-variant": "#444651",
+                        "on-primary-container": "#90a8ff",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#005321",
+                        "on-secondary-fixed": "#341100",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d6dade",
+                        "on-surface": "#171c1f",
+                        "outline": "#757682",
+                        "on-tertiary-fixed": "#002109",
+                        "inverse-surface": "#2c3134",
+                        "surface-container-low": "#f0f4f8",
+                        "on-primary-fixed": "#00164e",
+                        "primary-fixed": "#dce1ff",
+                        "primary": "#00236f",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "secondary-fixed": "#ffdbca",
+                        "surface-variant": "#dfe3e7",
+                        "outline-variant": "#c5c5d3",
+                        "primary-container": "#1e3a8a",
+                        "tertiary-fixed": "#6bff8f",
+                        "on-background": "#171c1f",
+                        "surface-container-high": "#e4e9ed",
+                        "surface-container": "#eaeef2",
+                        "surface-bright": "#f6fafe",
+                        "on-primary-fixed-variant": "#264191"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+<!-- TopNavBar -->
+<header class="fixed top-0 z-50 bg-[#f6fafe] dark:bg-slate-950 flex justify-between items-center px-8 py-4 w-full border-b-0">
+<div class="flex items-center gap-8">
+<span class="text-xl font-black text-[#171c1f] dark:text-slate-100 tracking-tighter">EventFlow</span>
+<nav class="hidden md:flex items-center gap-6 font-['Inter'] tracking-tight text-sm font-medium">
+<a class="text-[#171c1f]/70 dark:text-slate-400 font-medium hover:text-[#1e3a8a] dark:hover:text-blue-300 transition-colors" href="#">Events</a>
+<a class="text-[#171c1f]/70 dark:text-slate-400 font-medium hover:text-[#1e3a8a] dark:hover:text-blue-300 transition-colors" href="#">Attendees</a>
+<a class="text-[#171c1f]/70 dark:text-slate-400 font-medium hover:text-[#1e3a8a] dark:hover:text-blue-300 transition-colors" href="#">Marketing</a>
+<a class="text-[#171c1f]/70 dark:text-slate-400 font-medium hover:text-[#1e3a8a] dark:hover:text-blue-300 transition-colors" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-[#171c1f]/70" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-[#171c1f]/70" data-icon="help">help</button>
+<button class="bg-primary-container text-white px-5 py-2 rounded-xl text-sm font-bold Active: scale-95 transition-transform">Create Event</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant/20">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="User profile picture avatar circular" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7osfJ4SF4nZ4w6G6FmESdr-QgeqvFe0U2R2EGqLx3Fy5aeHCqwVf6MEL3xHVlajJDVTkLw50mFQ7MZ61FqEKyc09D13zO794z5GkOzdzyRnjmSd15q6_jdwJLvfPe9TDaSkzY4Zu1G0BKRhplYXb40xSwyo_vFXvqETYL4nbmMC-n6MSIXpg5tIVLpx9Ln2Yi55-wszId0wiIx15EOX3uAmyV3RDQMYT88ldfwz8T_V3h7akj9VXxNNboJVNuyXgGlklv8O8mUk0"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 pt-20 bg-[#f0f4f8] dark:bg-slate-900 flex flex-col border-r-0 pl-4">
+<div class="mb-8 px-4">
+<p class="text-[10px] uppercase tracking-widest text-[#1e3a8a] font-bold">Setup Guide</p>
+<div class="mt-2 h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[60%]"></div>
+</div>
+<p class="mt-2 text-xs text-on-surface-variant font-medium">60% Complete</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1 pr-4 font-['Inter'] text-sm leading-relaxed">
+<a class="flex items-center gap-3 text-[#171c1f]/60 dark:text-slate-400 p-3 hover:bg-[#e4e9ed] dark:hover:bg-slate-800/50 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+<span>Event Details</span>
+</a>
+<a class="flex items-center gap-3 text-[#171c1f]/60 dark:text-slate-400 p-3 hover:bg-[#e4e9ed] dark:hover:bg-slate-800/50 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+<span>Venue</span>
+</a>
+<a class="flex items-center gap-3 bg-[#ffffff] dark:bg-slate-800 text-[#1e3a8a] dark:text-blue-300 font-bold rounded-l-xl p-3 shadow-sm translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="confirmation_number">confirmation_number</span>
+<span>Ticketing</span>
+</a>
+<a class="flex items-center gap-3 text-[#171c1f]/60 dark:text-slate-400 p-3 hover:bg-[#e4e9ed] dark:hover:bg-slate-800/50 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span>Schedule</span>
+</a>
+<a class="flex items-center gap-3 text-[#171c1f]/60 dark:text-slate-400 p-3 hover:bg-[#e4e9ed] dark:hover:bg-slate-800/50 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span>Review</span>
+</a>
+</nav>
+<div class="p-6">
+<button class="w-full py-3 px-4 border border-primary-container text-primary-container font-bold rounded-xl text-sm hover:bg-primary-container/5 transition-all">
+                Save Draft
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 pb-32 px-12 min-h-screen">
+<div class="max-w-6xl mx-auto">
+<!-- Header Section -->
+<header class="mb-12">
+<div class="flex justify-between items-end">
+<div class="space-y-2">
+<h1 class="text-[3.5rem] font-black tracking-tighter text-on-surface leading-[1.1]">Ticketing Tiers</h1>
+<p class="text-on-surface-variant text-lg max-w-2xl">Create and manage different ticket types for your event. Use tiers to drive urgency or offer premium experiences.</p>
+</div>
+<button class="bg-primary-container text-white px-8 py-4 rounded-xl font-bold flex items-center gap-2 hover:bg-on-primary-fixed-variant transition-all shadow-lg shadow-primary-container/10">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                        Add Tier
+                    </button>
+</div>
+</header>
+<!-- Tiers Grid (Bento Style Layout) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+<!-- Early Bird Card -->
+<div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col justify-between transition-all hover:translate-y-[-4px] group">
+<div>
+<div class="flex justify-between items-start mb-6">
+<span class="px-3 py-1 bg-tertiary-container text-on-tertiary-container text-[10px] font-bold rounded-full uppercase tracking-wider">Active</span>
+<div class="flex gap-2">
+<button class="text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined text-sm" data-icon="edit">edit</span></button>
+<button class="text-outline hover:text-error transition-colors"><span class="material-symbols-outlined text-sm" data-icon="delete">delete</span></button>
+</div>
+</div>
+<h3 class="text-2xl font-bold mb-1">Early Bird</h3>
+<p class="text-primary-container font-black text-3xl mb-6">$50</p>
+<div class="space-y-4">
+<div class="w-full bg-surface-container-low rounded-full h-2">
+<div class="bg-primary h-full rounded-full" style="width: 40%"></div>
+</div>
+<div class="flex justify-between text-xs font-medium text-on-surface-variant">
+<span>200/500 Sold</span>
+<span>40%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- General Admission Card -->
+<div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col justify-between transition-all hover:translate-y-[-4px] group">
+<div>
+<div class="flex justify-between items-start mb-6">
+<span class="px-3 py-1 bg-tertiary-container text-on-tertiary-container text-[10px] font-bold rounded-full uppercase tracking-wider">Active</span>
+<div class="flex gap-2">
+<button class="text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined text-sm" data-icon="edit">edit</span></button>
+<button class="text-outline hover:text-error transition-colors"><span class="material-symbols-outlined text-sm" data-icon="delete">delete</span></button>
+</div>
+</div>
+<h3 class="text-2xl font-bold mb-1">General Admission</h3>
+<p class="text-primary-container font-black text-3xl mb-6">$85</p>
+<div class="space-y-4">
+<div class="w-full bg-surface-container-low rounded-full h-2">
+<div class="bg-primary h-full rounded-full" style="width: 15%"></div>
+</div>
+<div class="flex justify-between text-xs font-medium text-on-surface-variant">
+<span>150/1000 Sold</span>
+<span>15%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- VIP Card -->
+<div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col justify-between transition-all hover:translate-y-[-4px] group border-2 border-secondary/10">
+<div>
+<div class="flex justify-between items-start mb-6">
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-bold rounded-full uppercase tracking-wider">Paused</span>
+<div class="flex gap-2">
+<button class="text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined text-sm" data-icon="edit">edit</span></button>
+<button class="text-outline hover:text-error transition-colors"><span class="material-symbols-outlined text-sm" data-icon="delete">delete</span></button>
+</div>
+</div>
+<h3 class="text-2xl font-bold mb-1">VIP Backstage</h3>
+<p class="text-secondary font-black text-3xl mb-6">$250</p>
+<div class="space-y-4">
+<div class="w-full bg-surface-container-low rounded-full h-2">
+<div class="bg-secondary h-full rounded-full" style="width: 100%"></div>
+</div>
+<div class="flex justify-between text-xs font-medium text-on-surface-variant">
+<span>50/50 Sold</span>
+<span class="text-secondary font-bold">Sold Out</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Advanced Settings -->
+<section class="mt-20">
+<h2 class="text-xl font-bold mb-8 flex items-center gap-3">
+<span class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg" data-icon="settings">settings</span>
+</span>
+                    Advanced Ticketing Controls
+                </h2>
+<div class="bg-surface-container-low rounded-xl p-10 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+<div class="space-y-2">
+<label class="text-sm font-bold text-on-surface-variant">Ticketing Start Date</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-container/20" type="text" value="Oct 24, 2023 - 09:00 AM"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline" data-icon="calendar_month">calendar_month</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-bold text-on-surface-variant">Ticketing End Date</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-container/20" type="text" value="Nov 15, 2023 - 11:59 PM"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline" data-icon="calendar_month">calendar_month</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-bold text-on-surface-variant">Maximum Tickets Per Order</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-container/20" type="number" value="10"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-bold text-on-surface-variant">Order Confirmation Message</label>
+<input class="w-full bg-surface-container-lowest border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary-container/20" placeholder="Thank you for your purchase..." type="text"/>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Footer Navigation -->
+<footer class="fixed bottom-0 left-64 right-0 p-8 flex justify-center z-40 pointer-events-none">
+<div class="bg-white/70 backdrop-blur-xl border border-white/20 shadow-2xl rounded-2xl px-8 py-4 flex items-center justify-between w-full max-w-4xl pointer-events-auto">
+<button class="flex items-center gap-2 text-on-surface-variant font-bold text-sm hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+                Previous: Venue
+            </button>
+<div class="flex items-center gap-6">
+<span class="text-xs font-medium text-on-surface-variant/60 italic">Autosaved at 12:45 PM</span>
+<button class="bg-secondary-container text-on-secondary-container px-10 py-3 rounded-xl font-bold flex items-center gap-2 hover:translate-y-[-2px] transition-all shadow-lg shadow-secondary-container/20">
+                    Next Step: Media
+                    <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</footer>
+</body></html>

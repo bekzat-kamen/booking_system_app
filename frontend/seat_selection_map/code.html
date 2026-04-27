@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#ffffff",
+              "surface-dim": "#d6dade",
+              "on-tertiary": "#ffffff",
+              "surface-variant": "#dfe3e7",
+              "background": "#f6fafe",
+              "secondary-fixed": "#ffdbca",
+              "on-primary-fixed": "#00164e",
+              "tertiary-container": "#004b1e",
+              "primary-fixed": "#dce1ff",
+              "on-background": "#171c1f",
+              "secondary-container": "#fd761a",
+              "inverse-surface": "#2c3134",
+              "surface-tint": "#4059aa",
+              "primary": "#00236f",
+              "on-tertiary-fixed-variant": "#005321",
+              "secondary-fixed-dim": "#ffb690",
+              "outline": "#757682",
+              "primary-container": "#1e3a8a",
+              "on-secondary-container": "#5c2400",
+              "on-error-container": "#93000a",
+              "surface": "#f6fafe",
+              "outline-variant": "#c5c5d3",
+              "secondary": "#9d4300",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "surface-bright": "#f6fafe",
+              "on-tertiary-container": "#22c55e",
+              "tertiary-fixed": "#6bff8f",
+              "surface-container-low": "#f0f4f8",
+              "on-primary-container": "#90a8ff",
+              "tertiary-fixed-dim": "#4ae176",
+              "surface-container-high": "#e4e9ed",
+              "on-tertiary-fixed": "#002109",
+              "on-surface-variant": "#444651",
+              "on-secondary-fixed-variant": "#783200",
+              "inverse-primary": "#b6c4ff",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-fixed-variant": "#264191",
+              "error": "#ba1a1a",
+              "primary-fixed-dim": "#b6c4ff",
+              "surface-container": "#eaeef2",
+              "on-secondary-fixed": "#341100",
+              "on-primary": "#ffffff",
+              "surface-container-highest": "#dfe3e7",
+              "tertiary": "#003211",
+              "on-surface": "#171c1f",
+              "inverse-on-surface": "#edf1f5"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .seat-grid {
+        display: grid;
+        grid-template-columns: repeat(20, minmax(0, 1fr));
+        gap: 0.5rem;
+      }
+      @media (max-width: 768px) {
+        .seat-grid {
+          grid-template-columns: repeat(10, minmax(0, 1fr));
+          gap: 0.25rem;
+        }
+      }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f6fafe]/70 backdrop-blur-xl shadow-[0px_20px_40px_rgba(23,28,31,0.06)]">
+<div class="flex justify-between items-center h-20 px-8 max-w-[1440px] mx-auto relative">
+<div class="text-2xl font-black text-[#1E3A8A] tracking-tighter">StellarTickets</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-[#171c1f] font-medium hover:text-[#1E3A8A] transition-colors" href="#">Events</a>
+<a class="text-[#171c1f] font-medium hover:text-[#1E3A8A] transition-colors" href="#">Venues</a>
+<a class="text-[#1E3A8A] font-bold border-b-2 border-[#1E3A8A] pb-1" href="#">Orders</a>
+<a class="text-[#171c1f] font-medium hover:text-[#1E3A8A] transition-colors" href="#">Support</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-[#f0f4f8] rounded-lg transition-all duration-200">
+<span class="material-symbols-outlined text-[#1E3A8A]" data-icon="notifications">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="Close up of a professional male headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1Vjseypnd7vf80WKDMV3USEcv8fqhMxg27SW65cxq8cjMRLXiTOlJve41_Q2vvRn9W9pBJa0zcC0CDv62DSjxxuhLc8Fp_y3-pRpnpkZJIDb_AeauVO17PNiS5mVapDFzaMgpKSiKG8_cOJ3jNVfKWjWi593CthdBW3oDVomdKXEZWYwJ57SaBVLSocG5OtwvPgh66TARN1RtvxkrcJGrL_9q5cqN5wxa4lCUCnR2p6gC6peAcs8axWVlG2IRIslz6A4QE-y5GU0"/>
+</div>
+</div>
+<div class="bg-[#f0f4f8] h-[1px] w-full absolute bottom-0 left-0"></div>
+</div>
+</header>
+<main class="pt-32 pb-20 px-8 max-w-[1440px] mx-auto">
+<!-- Event Header -->
+<div class="mb-12">
+<span class="text-secondary font-bold tracking-widest text-xs uppercase mb-2 block">Seating Selection</span>
+<h1 class="text-5xl font-extrabold tracking-tighter text-primary leading-tight mb-4">Interstellar Symphony: <br/>Live at the Grand Horizon</h1>
+<div class="flex items-center gap-6 text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="calendar_today">calendar_today</span>
+<span class="font-medium">October 24, 2024</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="schedule">schedule</span>
+<span class="font-medium">20:00 PM</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="location_on">location_on</span>
+<span class="font-medium">Grand Horizon Hall, Hall A</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Left: Seating Chart -->
+<div class="lg:col-span-8 space-y-12">
+<!-- The Stage -->
+<div class="relative w-full h-32 bg-primary-container rounded-t-[100px] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_50%_120%,#ffffff,transparent)]"></div>
+<span class="text-on-primary-fixed-variant font-bold tracking-[0.5em] uppercase text-sm">Stage</span>
+</div>
+<!-- Seat Legend -->
+<div class="flex flex-wrap justify-center gap-8 py-6 bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-md bg-tertiary-container border border-on-tertiary-container/20"></div>
+<span class="text-sm font-medium">Available</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-md bg-secondary-container shadow-lg shadow-secondary-container/20"></div>
+<span class="text-sm font-medium">Selected</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-md bg-surface-dim opacity-50"></div>
+<span class="text-sm font-medium">Booked</span>
+</div>
+</div>
+<!-- Interactive Seating Map -->
+<div class="bg-surface-container-lowest p-12 rounded-xl shadow-[0px_20px_40px_rgba(23,28,31,0.06)] overflow-x-auto">
+<div class="min-w-[600px] space-y-8">
+<!-- Front Section -->
+<div class="space-y-3">
+<h3 class="text-center text-xs font-bold text-outline tracking-widest uppercase mb-6">VIP Orchestra</h3>
+<div class="seat-grid">
+<!-- Generated Seats for Layout Visualization -->
+<div class="group relative w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110">
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block bg-inverse-surface text-inverse-on-surface text-[10px] py-1 px-2 rounded whitespace-nowrap z-10">$240</div>
+</div>
+<!-- Fill with many seats -->
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-surface-dim opacity-50"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-surface-dim opacity-50"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-secondary-container ring-2 ring-secondary ring-offset-2"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+</div>
+</div>
+<!-- Main Section -->
+<div class="space-y-3">
+<h3 class="text-center text-xs font-bold text-outline tracking-widest uppercase py-6">Parterre Level</h3>
+<div class="seat-grid">
+<!-- Repeated elements for visual density -->
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-surface-dim opacity-50"></div>
+<div class="w-full aspect-square rounded-md bg-surface-dim opacity-50"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-secondary-container ring-2 ring-secondary ring-offset-2"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<!-- Row 2 -->
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-surface-dim opacity-50"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+<div class="w-full aspect-square rounded-md bg-tertiary-container cursor-pointer transition-all hover:scale-110"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer/Note -->
+<div class="flex items-start gap-4 p-6 bg-primary-fixed/30 rounded-xl border-l-4 border-primary">
+<span class="material-symbols-outlined text-primary" data-icon="info">info</span>
+<div>
+<p class="text-sm font-semibold text-primary">Venue Policy</p>
+<p class="text-sm text-on-surface-variant leading-relaxed">Please arrive 30 minutes before the performance starts. Latecomers will only be admitted during a suitable break in the program.</p>
+</div>
+</div>
+</div>
+<!-- Right: Booking Summary -->
+<div class="lg:col-span-4 sticky top-32">
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0px_20px_40px_rgba(23,28,31,0.06)] border border-outline-variant/10">
+<h2 class="text-2xl font-bold tracking-tight text-primary mb-6">Order Summary</h2>
+<div class="space-y-6">
+<!-- Ticket List -->
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg">
+<div>
+<p class="font-bold text-on-background">VIP Orchestra</p>
+<p class="text-sm text-on-surface-variant">Row A, Seat 17</p>
+</div>
+<div class="text-right">
+<p class="font-bold text-primary">$240.00</p>
+<button class="text-xs text-error font-semibold hover:underline">Remove</button>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg">
+<div>
+<p class="font-bold text-on-background">Parterre Level</p>
+<p class="text-sm text-on-surface-variant">Row D, Seat 13</p>
+</div>
+<div class="text-right">
+<p class="font-bold text-primary">$120.00</p>
+<button class="text-xs text-error font-semibold hover:underline">Remove</button>
+</div>
+</div>
+</div>
+<!-- Price Breakdown -->
+<div class="space-y-3 pt-6 border-t border-outline-variant/30">
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Subtotal (2 tickets)</span>
+<span class="font-medium">$360.00</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">Service Fee</span>
+<span class="font-medium">$12.50</span>
+</div>
+<div class="flex justify-between text-xl font-black text-primary pt-4">
+<span>Total</span>
+<span>$372.50</span>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full py-5 bg-secondary-container text-on-secondary-container font-bold rounded-xl shadow-lg shadow-secondary-container/20 hover:scale-[1.02] transition-all flex items-center justify-center gap-2 group">
+<span>Proceed to Checkout</span>
+<span class="material-symbols-outlined transition-transform group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<div class="flex items-center justify-center gap-2 text-xs text-outline font-medium">
+<span class="material-symbols-outlined text-sm" data-icon="lock">lock</span>
+                            Secure encrypted payment
+                        </div>
+</div>
+</div>
+<!-- Ad/Promo Mini Card -->
+<div class="mt-6 p-6 bg-gradient-to-br from-primary to-primary-container rounded-xl text-white relative overflow-hidden group">
+<div class="relative z-10">
+<p class="text-xs font-bold uppercase tracking-widest opacity-80 mb-1">Stellar Plus</p>
+<p class="text-lg font-bold mb-4">Get 15% off your next booking</p>
+<button class="text-sm font-bold bg-white text-primary px-4 py-2 rounded-lg hover:bg-opacity-90 transition-all">Learn More</button>
+</div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-9xl opacity-10 rotate-12" data-icon="star">star</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 mt-20 bg-[#f0f4f8]">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 max-w-[1440px] mx-auto gap-4">
+<div class="font-bold text-[#171c1f]">StellarTickets</div>
+<div class="flex gap-8">
+<a class="text-[#171c1f]/60 text-sm hover:text-[#1E3A8A] transition-colors" href="#">Privacy Policy</a>
+<a class="text-[#171c1f]/60 text-sm hover:text-[#1E3A8A] transition-colors" href="#">Terms of Service</a>
+<a class="text-[#171c1f]/60 text-sm hover:text-[#1E3A8A] transition-colors" href="#">Cookie Settings</a>
+<a class="text-[#171c1f]/60 text-sm hover:text-[#1E3A8A] transition-colors" href="#">Press Kit</a>
+</div>
+<p class="text-[#171c1f]/60 text-sm">© 2024 StellarTickets. The Fluid Concierge Experience.</p>
+</div>
+</footer>
+</body></html>

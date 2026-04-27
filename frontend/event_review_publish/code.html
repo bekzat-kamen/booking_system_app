@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-container": "#fd761a",
+              "inverse-surface": "#2c3134",
+              "surface-tint": "#4059aa",
+              "primary": "#00236f",
+              "secondary-fixed-dim": "#ffb690",
+              "outline": "#757682",
+              "on-tertiary-fixed-variant": "#005321",
+              "primary-container": "#1e3a8a",
+              "on-secondary-container": "#5c2400",
+              "on-error-container": "#93000a",
+              "surface": "#f6fafe",
+              "outline-variant": "#c5c5d3",
+              "secondary": "#9d4300",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "surface-bright": "#f6fafe",
+              "on-tertiary-container": "#22c55e",
+              "tertiary-fixed": "#6bff8f",
+              "surface-container-low": "#f0f4f8",
+              "on-secondary": "#ffffff",
+              "surface-dim": "#d6dade",
+              "on-tertiary": "#ffffff",
+              "surface-variant": "#dfe3e7",
+              "background": "#f6fafe",
+              "secondary-fixed": "#ffdbca",
+              "on-primary-fixed": "#00164e",
+              "tertiary-container": "#004b1e",
+              "primary-fixed": "#dce1ff",
+              "on-background": "#171c1f",
+              "on-primary-fixed-variant": "#264191",
+              "primary-fixed-dim": "#b6c4ff",
+              "error": "#ba1a1a",
+              "surface-container": "#eaeef2",
+              "on-secondary-fixed": "#341100",
+              "on-primary": "#ffffff",
+              "tertiary": "#003211",
+              "surface-container-highest": "#dfe3e7",
+              "on-surface": "#171c1f",
+              "inverse-on-surface": "#edf1f5",
+              "on-primary-container": "#90a8ff",
+              "tertiary-fixed-dim": "#4ae176",
+              "surface-container-high": "#e4e9ed",
+              "on-tertiary-fixed": "#002109",
+              "on-surface-variant": "#444651",
+              "on-secondary-fixed-variant": "#783200",
+              "surface-container-lowest": "#ffffff",
+              "inverse-primary": "#b6c4ff"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- TopNavBar -->
+<header class="w-full sticky top-0 z-50 bg-[#f6fafe] dark:bg-slate-950 shadow-sm dark:shadow-none font-['Inter'] antialiased">
+<div class="flex justify-between items-center px-8 h-16 w-full">
+<div class="text-2xl font-black tracking-tighter text-[#1E3A8A] dark:text-blue-400">StellarTickets</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-8 mr-8">
+<a class="text-[#171c1f] dark:text-slate-400 font-medium hover:bg-[#f0f4f8] dark:hover:bg-slate-800 transition-colors duration-200 px-3 py-1 rounded-lg" href="#">Events</a>
+<a class="text-[#171c1f] dark:text-slate-400 font-medium hover:bg-[#f0f4f8] dark:hover:bg-slate-800 transition-colors duration-200 px-3 py-1 rounded-lg" href="#">Analytics</a>
+<a class="text-[#1E3A8A] font-bold border-b-2 border-[#1E3A8A] px-3 py-1" href="#">Create</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-[#171c1f] dark:text-slate-400 p-2 hover:bg-[#f0f4f8] rounded-full transition-colors">notifications</button>
+<button class="material-symbols-outlined text-[#171c1f] dark:text-slate-400 p-2 hover:bg-[#f0f4f8] rounded-full transition-colors">settings</button>
+<img alt="User Avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="Close up portrait of professional user avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjxEB-iT1xbdhtxpWoXR1C3X_IpHyQs1WOV_Z01zVQ8QcDhD8UCGJunlaj8pDLsJYXyT2DV7ms3J1xdPf77g2a6NF4ZXKdN0YY6qLbrZXujIg49ibmB5sERlDKIDnY3yLHzsxDRUs60jLdcN5xD7A5qc8FAf_KTQqh5IRCnGQhhvxZg2kZ_8N4cJRIcy-4ojsLo9PHGt3ShJpdpyp-1NxC3Mr9RWIDniZ0Wgg4L5TFUDBk6cDNg88SY0RhwQEDschuwgZjQZ6wLV0"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 pt-20 bg-[#f0f4f8] dark:bg-slate-900 flex flex-col h-full border-r-0 hidden lg:flex">
+<div class="px-8 mb-8">
+<h2 class="text-lg font-bold text-[#1E3A8A]">Event Creator</h2>
+<p class="text-xs text-on-surface-variant/70 uppercase tracking-widest font-semibold mt-1">Drafting New Event</p>
+</div>
+<nav class="flex flex-col font-['Inter'] text-sm tracking-normal">
+<div class="text-[#171c1f] dark:text-slate-400 hover:text-[#1E3A8A] px-8 py-3 flex items-center gap-3 cursor-pointer transition-all duration-300 hover:bg-[#e4e9ed] dark:hover:bg-slate-800/50">
+<span class="material-symbols-outlined">info</span>
+                    Basic Info
+                </div>
+<div class="text-[#171c1f] dark:text-slate-400 hover:text-[#1E3A8A] px-8 py-3 flex items-center gap-3 cursor-pointer transition-all duration-300 hover:bg-[#e4e9ed] dark:hover:bg-slate-800/50">
+<span class="material-symbols-outlined">schedule</span>
+                    Date &amp; Time
+                </div>
+<div class="text-[#171c1f] dark:text-slate-400 hover:text-[#1E3A8A] px-8 py-3 flex items-center gap-3 cursor-pointer transition-all duration-300 hover:bg-[#e4e9ed] dark:hover:bg-slate-800/50">
+<span class="material-symbols-outlined">location_on</span>
+                    Venue
+                </div>
+<div class="text-[#171c1f] dark:text-slate-400 hover:text-[#1E3A8A] px-8 py-3 flex items-center gap-3 cursor-pointer transition-all duration-300 hover:bg-[#e4e9ed] dark:hover:bg-slate-800/50">
+<span class="material-symbols-outlined">confirmation_number</span>
+                    Ticketing
+                </div>
+<div class="text-[#1E3A8A] dark:text-blue-300 font-semibold bg-[#ffffff] dark:bg-slate-800 rounded-l-xl ml-4 pl-4 py-3 flex items-center gap-3 cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined">publish</span>
+                    Review &amp; Publish
+                </div>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-64 p-8 md:p-12 lg:p-20 max-w-7xl">
+<!-- Header Section -->
+<div class="mb-16">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tertiary-container text-on-tertiary-container text-xs font-bold uppercase tracking-wider mb-6">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    Ready to Go Live
+                </div>
+<h1 class="text-5xl font-extrabold tracking-tighter text-on-surface mb-4 leading-[1.1]">Review your stellar event.</h1>
+<p class="text-on-surface-variant text-lg max-w-2xl">One final look at your configuration. Ensure all details are correct before broadcasting to the world.</p>
+</div>
+<!-- Content Grid (Asymmetric Editorial Style) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+<!-- Left Column: Overview & Venue -->
+<div class="xl:col-span-7 space-y-12">
+<!-- Section 1: Overview -->
+<section class="bg-surface-container-low p-8 rounded-xl">
+<div class="flex justify-between items-start mb-8">
+<h2 class="text-xl font-bold tracking-tight">Event Overview</h2>
+<button class="text-primary font-semibold text-sm hover:underline">Edit</button>
+</div>
+<div class="flex flex-col md:flex-row gap-8">
+<div class="w-full md:w-48 h-64 flex-shrink-0 rounded-lg overflow-hidden bg-surface-container shadow-sm">
+<img alt="Event Poster" class="w-full h-full object-cover" data-alt="Vibrant technology conference poster with abstract neon lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOyBdOLIZPsqnCrQwPssdNyOjWnT2lQYrmI3-kDhMgF7Yr7Di9HWfKIG_n4ruIPAwjl9sM8umXdX_hkmMI24A2crnMesNDcjVASLuqyjyK2zTJOMMTsn_kKFjHRSeeC2vF4_sArm360onuNpHQ3zrmObR9yTDCDeYRdMNGi_DC2NdgaZcVRhtIR6Uj4v0FdHDvln5d6VemMA7c5VVmhI39QE7ghN8q8OBmRSyPDYBGk6vI_aLQGb0yNeoF_0NoLKmj0HOBYpCmm98"/>
+</div>
+<div class="flex-1">
+<span class="px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-xs font-bold uppercase mb-4 inline-block">Technology</span>
+<h3 class="text-3xl font-bold text-on-surface mb-4">StellarTech Summit 2024</h3>
+<p class="text-on-surface-variant leading-relaxed mb-6">
+                                    Join us for the most anticipated tech gathering of the year. We're bringing together visionary leaders, pioneering developers, and industry disruptors to explore the future of decentralized ecosystems and AI integration.
+                                </p>
+<div class="grid grid-cols-2 gap-4 border-t border-outline-variant/20 pt-6">
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Language</p>
+<p class="font-medium">English (US)</p>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Visibility</p>
+<p class="font-medium">Public Event</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Date & Venue -->
+<section class="bg-surface-container-low p-8 rounded-xl">
+<div class="flex justify-between items-start mb-8">
+<h2 class="text-xl font-bold tracking-tight">Date &amp; Venue</h2>
+<button class="text-primary font-semibold text-sm hover:underline">Edit</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Starts</p>
+<p class="text-lg font-bold">Oct 14, 2024</p>
+<p class="text-on-surface-variant">09:00 AM PST</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">event_busy</span>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Ends</p>
+<p class="text-lg font-bold">Oct 16, 2024</p>
+<p class="text-on-surface-variant">05:00 PM PST</p>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<div class="w-full h-32 rounded-lg overflow-hidden bg-surface-container mb-4">
+<img alt="Venue Map" class="w-full h-full object-cover" data-alt="Stylized map showing San Francisco downtown area" data-location="San Francisco" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZrkjlVaDJ-gMTKkcH0Zf8Ek57_fS8L4CbBYuLrjOYHhV7TK6EGDhn2R3swivrLWIzzwI-wYiM3DRpm9IvrYLkAzJK7m5hHYYbcg-UqVulY6tdR9NKpdZ-lIjCsKYN8SXcw4jsCDyOhSFQo-Qy-7RUKIn4dUqzGndRoDNzO5N1XcuDpDThkNxd43C40vwDWlKu-Lu8wac9pVeAMddu3-TakUiCKRtwTr30lIgWX_ZqNvRiGO-h4X11cvZ_s-ulRPlaZFhQWHcPSTA"/>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Location</p>
+<p class="text-lg font-bold">The Innovation Hub</p>
+<p class="text-on-surface-variant">450 Market Street, San Francisco, CA</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Ticketing & Actions -->
+<div class="xl:col-span-5 space-y-8">
+<!-- Section 3: Ticketing Summary -->
+<section class="bg-surface-container-lowest border border-outline-variant/10 shadow-sm p-8 rounded-xl">
+<div class="flex justify-between items-start mb-8">
+<h2 class="text-xl font-bold tracking-tight">Ticketing</h2>
+<button class="text-primary font-semibold text-sm hover:underline">Edit</button>
+</div>
+<div class="space-y-4">
+<!-- Tier Card -->
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-bold">EB</div>
+<div>
+<p class="font-bold">Early Bird</p>
+<p class="text-xs text-on-surface-variant">200 Tickets Total</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-lg font-black text-secondary">$149.00</p>
+<span class="text-[10px] font-bold uppercase text-on-tertiary-container bg-tertiary-container px-2 py-0.5 rounded-full">Selling</span>
+</div>
+</div>
+<!-- Tier Card -->
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-bold">GA</div>
+<div>
+<p class="font-bold">General Admission</p>
+<p class="text-xs text-on-surface-variant">500 Tickets Total</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-lg font-black text-primary">$299.00</p>
+<span class="text-[10px] font-bold uppercase text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded-full">Queued</span>
+</div>
+</div>
+<!-- Tier Card -->
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface-container-low border-2 border-secondary-container/20">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-white flex items-center justify-center font-bold">VP</div>
+<div>
+<p class="font-bold">VIP All-Access</p>
+<p class="text-xs text-on-surface-variant">50 Tickets Total</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-lg font-black text-secondary">$899.00</p>
+<span class="text-[10px] font-bold uppercase text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded-full">Queued</span>
+</div>
+</div>
+</div>
+<div class="mt-10 p-4 rounded-lg bg-surface-container-high flex justify-between items-center">
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Potential Revenue</p>
+<p class="text-2xl font-black text-on-surface">$224,250.00</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">analytics</span>
+</div>
+</section>
+<!-- Publishing Controls -->
+<div class="space-y-4 pt-8">
+<button class="w-full bg-secondary-container text-white py-5 rounded-xl font-extrabold text-lg flex items-center justify-center gap-3 active:scale-[0.98] transition-all hover:bg-secondary hover:shadow-lg hover:shadow-secondary/20">
+                            Publish Event Now
+                            <span class="material-symbols-outlined">rocket_launch</span>
+</button>
+<button class="w-full bg-surface-container-highest text-on-surface py-5 rounded-xl font-bold flex items-center justify-center gap-3 active:scale-[0.98] transition-all hover:bg-surface-variant">
+                            Save as Draft
+                            <span class="material-symbols-outlined">drafts</span>
+</button>
+<div class="flex items-start gap-3 p-4 bg-primary-fixed/30 rounded-xl">
+<span class="material-symbols-outlined text-primary text-sm mt-0.5">info</span>
+<p class="text-xs text-on-primary-fixed-variant leading-relaxed">
+                                By publishing this event, you agree to StellarTickets' <a class="underline font-bold" href="#">Terms of Service</a> and confirm that you have the right to organize this event.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Spacing -->
+<div class="h-20"></div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#ffffff",
+              "surface-dim": "#d6dade",
+              "on-tertiary": "#ffffff",
+              "surface-variant": "#dfe3e7",
+              "background": "#f6fafe",
+              "secondary-fixed": "#ffdbca",
+              "on-primary-fixed": "#00164e",
+              "tertiary-container": "#004b1e",
+              "primary-fixed": "#dce1ff",
+              "on-background": "#171c1f",
+              "secondary-container": "#fd761a",
+              "inverse-surface": "#2c3134",
+              "surface-tint": "#4059aa",
+              "primary": "#00236f",
+              "on-tertiary-fixed-variant": "#005321",
+              "secondary-fixed-dim": "#ffb690",
+              "outline": "#757682",
+              "primary-container": "#1e3a8a",
+              "on-secondary-container": "#5c2400",
+              "on-error-container": "#93000a",
+              "surface": "#f6fafe",
+              "outline-variant": "#c5c5d3",
+              "secondary": "#9d4300",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "surface-bright": "#f6fafe",
+              "on-tertiary-container": "#22c55e",
+              "tertiary-fixed": "#6bff8f",
+              "surface-container-low": "#f0f4f8",
+              "on-primary-container": "#90a8ff",
+              "tertiary-fixed-dim": "#4ae176",
+              "surface-container-high": "#e4e9ed",
+              "on-tertiary-fixed": "#002109",
+              "on-surface-variant": "#444651",
+              "on-secondary-fixed-variant": "#783200",
+              "inverse-primary": "#b6c4ff",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-fixed-variant": "#264191",
+              "error": "#ba1a1a",
+              "primary-fixed-dim": "#b6c4ff",
+              "surface-container": "#eaeef2",
+              "on-secondary-fixed": "#341100",
+              "on-primary": "#ffffff",
+              "surface-container-highest": "#dfe3e7",
+              "tertiary": "#003211",
+              "on-surface": "#171c1f",
+              "inverse-on-surface": "#edf1f5"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f6fafe]/70 backdrop-blur-xl shadow-[0px_20px_40px_rgba(23,28,31,0.06)]">
+<div class="flex justify-between items-center h-20 px-8 max-w-[1440px] mx-auto relative">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black text-[#1E3A8A] tracking-tighter">StellarTickets</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-[#1E3A8A] font-bold border-b-2 border-[#1E3A8A] pb-1" href="#">Events</a>
+<a class="text-[#171c1f] font-medium hover:text-[#1E3A8A] transition-colors" href="#">Venues</a>
+<a class="text-[#171c1f] font-medium hover:text-[#1E3A8A] transition-colors" href="#">Orders</a>
+<a class="text-[#171c1f] font-medium hover:text-[#1E3A8A] transition-colors" href="#">Support</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block group">
+<input class="w-64 bg-surface-container-low border-none rounded-full py-2 px-10 focus:ring-2 focus:ring-primary-container transition-all" placeholder="Search events..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-outline">search</span>
+</div>
+<button class="p-2 hover:bg-[#f0f4f8] rounded-lg transition-all duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="Professional headshot for user profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDB8XvvJvrWGYGE1MEGlGlOMSimNpt731IB2AIfgbpN6VdYKPe1w2vupeKwWNnjtx3c_5508fRabTM42OsdwnPJqUpgNbTwuYvaWm95fqMY__EeTdJRCaSia-7eicddf1uLfcrwpLpz-5pDrS43B_V1T8xppcQEaTYyebAuTS2RIVrzCahjXEY7ZcMhEcdmcJjlP6hbaQv8IpVnFXLVqu_dMQRRDL7Sw2g1vW1pZINPNZXaY8ELiCe_aDiu1EVyof3dSxSvhaM_-L0"/>
+</div>
+</div>
+<div class="bg-[#f0f4f8] h-[1px] w-full absolute bottom-0 left-0"></div>
+</div>
+</header>
+<main class="pt-32 pb-20 px-8 max-w-[1440px] mx-auto">
+<div class="flex flex-col md:flex-row gap-12">
+<!-- Left Sidebar Filter -->
+<aside class="w-full md:w-64 flex-shrink-0">
+<div class="sticky top-32 space-y-10">
+<div>
+<h3 class="font-bold text-lg mb-6 tracking-tight text-primary">Filters</h3>
+<!-- Date Filter -->
+<div class="mb-8">
+<span class="text-xs font-bold uppercase tracking-widest text-outline mb-4 block">Date</span>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-5 h-5 border-outline-variant text-primary focus:ring-primary-container rounded-full" name="date" type="radio"/>
+<span class="text-on-surface-variant group-hover:text-primary transition-colors">All Dates</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 border-outline-variant text-primary focus:ring-primary-container rounded-full" name="date" type="radio"/>
+<span class="text-on-surface-variant group-hover:text-primary transition-colors">Today</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 border-outline-variant text-primary focus:ring-primary-container rounded-full" name="date" type="radio"/>
+<span class="text-on-surface-variant group-hover:text-primary transition-colors">This Weekend</span>
+</label>
+</div>
+</div>
+<!-- Category Filter -->
+<div class="mb-8">
+<span class="text-xs font-bold uppercase tracking-widest text-outline mb-4 block">Category</span>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 rounded-full bg-primary-container text-white text-sm font-medium">All</button>
+<button class="px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container text-sm font-medium transition-colors">Music</button>
+<button class="px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container text-sm font-medium transition-colors">Sports</button>
+<button class="px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container text-sm font-medium transition-colors">Arts</button>
+<button class="px-4 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container text-sm font-medium transition-colors">Tech</button>
+</div>
+</div>
+<!-- Price Filter -->
+<div class="mb-8">
+<span class="text-xs font-bold uppercase tracking-widest text-outline mb-4 block">Price Range</span>
+<input class="w-full h-1.5 bg-surface-container rounded-lg appearance-none cursor-pointer accent-primary" type="range"/>
+<div class="flex justify-between mt-2 text-xs font-medium text-outline">
+<span>$0</span>
+<span>$500+</span>
+</div>
+</div>
+</div>
+<!-- Promo Card -->
+<div class="bg-primary-container rounded-xl p-6 text-white relative overflow-hidden group">
+<div class="relative z-10">
+<p class="text-sm font-medium text-on-primary-container mb-2">Exclusive Offer</p>
+<h4 class="text-xl font-bold leading-tight mb-4">Get 20% off on your first booking</h4>
+<button class="text-xs font-bold tracking-widest uppercase bg-white text-primary px-4 py-2 rounded-lg">Claim Now</button>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'FILL' 1;">confirmation_number</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Content Area -->
+<div class="flex-1">
+<header class="mb-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h1 class="text-5xl font-extrabold tracking-tighter text-on-surface mb-4">Discover Events</h1>
+<p class="text-on-surface-variant max-w-md text-lg leading-relaxed">Curated experiences for the discerning enthusiast. From underground jazz to global summits.</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-sm font-semibold text-outline">Sort by:</span>
+<select class="bg-transparent border-none font-bold text-primary focus:ring-0 cursor-pointer">
+<option>Most Relevant</option>
+<option>Date (Soonest)</option>
+<option>Price (Low to High)</option>
+</select>
+</div>
+</div>
+</header>
+<!-- Grid of Cards -->
+<div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+<!-- Event Card 1 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_20px_40px_rgba(23,28,31,0.06)] hover:translate-y-[-4px] transition-all duration-300">
+<div class="relative h-56 overflow-hidden">
+<img alt="Concert scene" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Crowded music concert with vibrant stage lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBqCGAMKFNOH0b5S057LWvBoJQYrMohlW69bska6weVRIneLBSdGXLFp8jjex3nKBaSnJE0vd2T0svNx_7MViLZn1_dQFqc6EX8D0pdGvdalzZ2jAX7DcE8a8_5Eel8KrBdRgTxFc5W_m6-6edvZs2A9ryvQEZs8b1yUnV5snQHXdi4ecNYHptSTICqtC__xPZafsgw5p3WzBywLAe73DHCN1yTwwgWLUJ7XqzdY6FtCh3egUfViUA_CbiQU-xm7DONLFleQw5Gko"/>
+<div class="absolute top-4 left-4">
+<span class="bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Available</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex items-start justify-between mb-4">
+<div class="text-xs font-bold text-primary uppercase tracking-widest">Aug 24 • 8:00 PM</div>
+<div class="text-sm font-bold text-on-surface">$45 - $120</div>
+</div>
+<h3 class="text-xl font-bold text-on-surface mb-2 group-hover:text-primary transition-colors">Neon Horizon Music Festival</h3>
+<div class="flex items-center gap-2 text-on-surface-variant mb-6">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="text-sm font-medium">Skyline Arena, Metropolis</span>
+</div>
+<button class="w-full bg-secondary-container text-on-secondary-container font-bold py-4 rounded-xl hover:bg-on-primary-container transition-all flex items-center justify-center gap-2 group/btn">
+                                Book Now
+                                <span class="material-symbols-outlined text-lg group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Event Card 2 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_20px_40px_rgba(23,28,31,0.06)] hover:translate-y-[-4px] transition-all duration-300">
+<div class="relative h-56 overflow-hidden">
+<img alt="Tech Conference" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Modern tech conference stage with speaker" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCh8TjbojUAKWsw02qxOMrm2T2hxg10Yvp7GWG5sRQB592f0vHycxqEH6ssGCVoLFzcpnTeWEP11lM91yST77lhanwL28XM7E0kokAYzrfCAb-3Zs_ypXK90OFF67Xd7BFDXkD2v61_gLKn6BAG2Y9ypxLda-5Vl7C41Jg4pjwgtkmp5XDT_f-QXwTq7u75hzkVWRf4V_LrfDKZwFxy1I2pG2tT52IrcSBkgHAdiceP3emJkzvRvbNY0yfeReLfmQtJNTckTiwBedk"/>
+<div class="absolute top-4 left-4">
+<span class="bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Selling Fast</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex items-start justify-between mb-4">
+<div class="text-xs font-bold text-primary uppercase tracking-widest">Sep 12 • 9:00 AM</div>
+<div class="text-sm font-bold text-on-surface">$299 - $850</div>
+</div>
+<h3 class="text-xl font-bold text-on-surface mb-2 group-hover:text-primary transition-colors">Future AI Global Summit</h3>
+<div class="flex items-center gap-2 text-on-surface-variant mb-6">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="text-sm font-medium">Innovation Hub, Palo Alto</span>
+</div>
+<button class="w-full bg-secondary-container text-on-secondary-container font-bold py-4 rounded-xl hover:bg-on-primary-container transition-all flex items-center justify-center gap-2 group/btn">
+                                Book Now
+                                <span class="material-symbols-outlined text-lg group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Event Card 3 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_20px_40px_rgba(23,28,31,0.06)] hover:translate-y-[-4px] transition-all duration-300">
+<div class="relative h-56 overflow-hidden">
+<img alt="Club scene" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Interior of a luxury night club with elegant lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPMYBIUMfP8_e_v9XDpdfmxfdGQzaXw6fB01vbLx9AYyc89_w5LwkVUWujBkJZHfq-X2qzaXq2vKFOmwAHYt78xwH4ipZf2YSDHKDyx8Dz7JD98-OPGJGuNOIWQdY5Es1URabr-l07o2jNSSzAPznI7n4EqxJ9WTOanVnb3YVGf9rXtzh0E_0ITC3ov8zmKkTvh1VEgX6VE6eGSPlh6VrKTDd6W6W_y0Q_jPokuGFcm7y59vHWw-CSJP3Q-tukuaZt_UK2mx9vjY8"/>
+<div class="absolute top-4 left-4">
+<span class="bg-surface-container text-on-surface-variant px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Featured</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex items-start justify-between mb-4">
+<div class="text-xs font-bold text-primary uppercase tracking-widest">Oct 05 • 10:00 PM</div>
+<div class="text-sm font-bold text-on-surface">$20 - $55</div>
+</div>
+<h3 class="text-xl font-bold text-on-surface mb-2 group-hover:text-primary transition-colors">Midnight Jazz Collective</h3>
+<div class="flex items-center gap-2 text-on-surface-variant mb-6">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="text-sm font-medium">The Velvet Lounge, NYC</span>
+</div>
+<button class="w-full bg-secondary-container text-on-secondary-container font-bold py-4 rounded-xl hover:bg-on-primary-container transition-all flex items-center justify-center gap-2 group/btn">
+                                Book Now
+                                <span class="material-symbols-outlined text-lg group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Event Card 4 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_20px_40px_rgba(23,28,31,0.06)] hover:translate-y-[-4px] transition-all duration-300">
+<div class="relative h-56 overflow-hidden">
+<img alt="Theater stage" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Classic theater stage with red velvet curtains" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6_ZYCq9Bl6vbrgurHGesIzRnbZnDe5pffkLLCZG25iUpx5I1zrMveMHpioxprjqzpNMwIr4lryaFBhsb0wjFGjMC8fc79jR6tzGV8as8bpnF4yR12cbhfByEOld5eIgemrUbRlU5W6CsL_1L2b6B0HN5yzuTDAgH6vKyEUYsgp4KnlcPSEbnpi7v_BlfmISPYHZeWJaGi4Ba6nCnz1sJ2qvh6tR97qdR389Fuf7ODUG3G9x-fjW3UKdsweVhNbSdZUbCOn_FODb0"/>
+</div>
+<div class="p-6">
+<div class="flex items-start justify-between mb-4">
+<div class="text-xs font-bold text-primary uppercase tracking-widest">Aug 29 • 7:30 PM</div>
+<div class="text-sm font-bold text-on-surface">$85 - $150</div>
+</div>
+<h3 class="text-xl font-bold text-on-surface mb-2 group-hover:text-primary transition-colors">The Shakespearean Modern</h3>
+<div class="flex items-center gap-2 text-on-surface-variant mb-6">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="text-sm font-medium">Royal Theater, London</span>
+</div>
+<button class="w-full bg-secondary-container text-on-secondary-container font-bold py-4 rounded-xl hover:bg-on-primary-container transition-all flex items-center justify-center gap-2 group/btn">
+                                Book Now
+                                <span class="material-symbols-outlined text-lg group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Event Card 5 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_20px_40px_rgba(23,28,31,0.06)] hover:translate-y-[-4px] transition-all duration-300">
+<div class="relative h-56 overflow-hidden">
+<img alt="Sports match" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Aerial view of a packed sports stadium" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCylg9THY4DQW-40h8u0dFQWSUl9ZvwyyNqldmdzGpjfvVRH18j1QBU3R-h48KBWunbUPk2ha0KbPzapgrVawmKHnb83qsMMQEmPZALGM2BH2n4p4yvZC-TCXqOWBMedmkTvwQ7IMFZ6CuLIurHadzTKNhddhHQvfXgnBI4zdsfP9qExYT8v3rLEpSk28ou4NJhATde7PPN6-3vuoO229rbn-a0RK3mLMm0aS_hJtd3DkReDUZEUHHrubDLzP_ekfjWMuaQh9aMdmA"/>
+</div>
+<div class="p-6">
+<div class="flex items-start justify-between mb-4">
+<div class="text-xs font-bold text-primary uppercase tracking-widest">Nov 14 • 4:00 PM</div>
+<div class="text-sm font-bold text-on-surface">$120 - $450</div>
+</div>
+<h3 class="text-xl font-bold text-on-surface mb-2 group-hover:text-primary transition-colors">Global Tennis Invitational</h3>
+<div class="flex items-center gap-2 text-on-surface-variant mb-6">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="text-sm font-medium">Olympic Stadium, Madrid</span>
+</div>
+<button class="w-full bg-secondary-container text-on-secondary-container font-bold py-4 rounded-xl hover:bg-on-primary-container transition-all flex items-center justify-center gap-2 group/btn">
+                                Book Now
+                                <span class="material-symbols-outlined text-lg group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Event Card 6 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_20px_40px_rgba(23,28,31,0.06)] hover:translate-y-[-4px] transition-all duration-300">
+<div class="relative h-56 overflow-hidden">
+<img alt="Gala Dinner" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Elegant table setting at a formal gala dinner" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0S6pVB0qPkOMaiv3M18qhPawjlfrFlzFspRobEsnO75nEeuI5pP-n-8LY2-Wt38sOd-oAL-4iFifNNMpKY0gAqYev9YP0Aw_QUxE08gn-x4EY2oknVZVgUq43hNAhL9RxYV7i5Jjp7LdD0A1gtvIMe5e8HxcU4MLja3b6MOR0TQLfAqqKGutRchdm7uCipSiunOu0r9V4HpPE1Hu9d39GHbJ5GlUW2T2nYwSKMPE3MEshZRxzsRIATfLzMRrGrtHsQh89fp_H0V8"/>
+</div>
+<div class="p-6">
+<div class="flex items-start justify-between mb-4">
+<div class="text-xs font-bold text-primary uppercase tracking-widest">Dec 01 • 7:00 PM</div>
+<div class="text-sm font-bold text-on-surface">$150 - $300</div>
+</div>
+<h3 class="text-xl font-bold text-on-surface mb-2 group-hover:text-primary transition-colors">Charity Winter Gala</h3>
+<div class="flex items-center gap-2 text-on-surface-variant mb-6">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="text-sm font-medium">Grand Palace, Vienna</span>
+</div>
+<button class="w-full bg-secondary-container text-on-secondary-container font-bold py-4 rounded-xl hover:bg-on-primary-container transition-all flex items-center justify-center gap-2 group/btn">
+                                Book Now
+                                <span class="material-symbols-outlined text-lg group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-20 flex justify-center">
+<nav class="flex items-center gap-2">
+<button class="w-12 h-12 flex items-center justify-center rounded-xl bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center rounded-xl bg-primary text-white font-bold">1</button>
+<button class="w-12 h-12 flex items-center justify-center rounded-xl bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors font-bold">2</button>
+<button class="w-12 h-12 flex items-center justify-center rounded-xl bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors font-bold">3</button>
+<span class="px-2 text-outline">...</span>
+<button class="w-12 h-12 flex items-center justify-center rounded-xl bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors font-bold">12</button>
+<button class="w-12 h-12 flex items-center justify-center rounded-xl bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</nav>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 mt-20 bg-[#f0f4f8]">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 max-w-[1440px] mx-auto gap-4">
+<div class="flex flex-col gap-2 text-center md:text-left">
+<span class="font-bold text-[#171c1f]">StellarTickets</span>
+<p class="text-sm font-['Inter'] leading-relaxed text-[#171c1f]/60">© 2024 StellarTickets. The Fluid Concierge Experience.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-sm font-['Inter'] text-[#171c1f]/60 hover:text-[#1E3A8A] transition-colors" href="#">Privacy Policy</a>
+<a class="text-sm font-['Inter'] text-[#171c1f]/60 hover:text-[#1E3A8A] transition-colors" href="#">Terms of Service</a>
+<a class="text-sm font-['Inter'] text-[#171c1f]/60 hover:text-[#1E3A8A] transition-colors" href="#">Cookie Settings</a>
+<a class="text-sm font-['Inter'] text-[#171c1f]/60 hover:text-[#1E3A8A] transition-colors" href="#">Press Kit</a>
+</div>
+</div>
+</footer>
+</body></html>
